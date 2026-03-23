@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consumo de API - Pokémon</title>
+
+    <!-- CSS -->
+<link rel="stylesheet" href="{% static 'api_app/styles.css' %}"></head>
+<body>
+
+    <div class="container">
+
+        <h1>Consulta de Pokémon</h1>
+        
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="nombre" placeholder="Ejemplo: pikachu" required>
+            <button type="submit">Buscar</button>
+        </form>
+
+        {% if codigo %}
+        <div class="resultado">
+            <h3>Código HTTP: {{ codigo }}</h3>
+
+            <p class="
+                {% if codigo == 200 %}
+                    ok
+                {% elif codigo == 404 %}
+                    error
+                {% elif codigo == 500 %}
+                    warning
+                {% elif codigo == 401 or codigo == 403 %}
+                    warning
+                {% else %}
+                    error
+                {% endif %}
+            ">
+                {{ mensaje }}
+            </p>
+        </div>
+        {% endif %}
+
+        {% if data %}
+<div class="resultado">
+
+    <h2>{{ data.name|title }}</h2>
+
+    <!-- Imagen del Pokémon -->
+    <img src="{{ data.sprites.front_default }}" alt="pokemon" class="pokemon-img">
+
+    <p><strong>Altura:</strong> {{ data.height }}</p>
+    <p><strong>Peso:</strong> {{ data.weight }}</p>
+
+</div>
+{% endif %}
+
+        <hr>
+
+        <div class="ensayo">
+            <h2>Análisis del manejo de errores en aplicaciones web</h2>
+
+            <p>
+            El manejo de errores en aplicaciones web es un aspecto fundamental para garantizar el correcto funcionamiento 
+            de los sistemas y ofrecer una experiencia adecuada al usuario. Cuando una aplicación no gestiona correctamente 
+            los errores, puede provocar fallos inesperados, mostrar información confusa o incluso exponer datos sensibles.
+            </p>
+
+            <p>
+            Uno de los principales riesgos de no implementar un buen manejo de errores es que el usuario no entienda qué está ocurriendo. 
+            Por ejemplo, si una página simplemente deja de funcionar sin mostrar un mensaje claro, genera frustración y desconfianza. 
+            Además, los errores mal controlados pueden convertirse en vulnerabilidades de seguridad.
+            </p>
+
+            <p>
+            Los códigos de respuesta HTTP son herramientas clave para identificar el estado de una solicitud. 
+            El código 200 indica que todo salió correctamente, el 404 señala que el recurso no existe, el 500 representa un error 
+            del servidor y los códigos 401 o 403 indican problemas de autenticación o permisos.
+            </p>
+
+            <p>
+            Comparando estos códigos, se puede observar que algunos errores son causados por el cliente, como el 404, 
+            mientras que otros corresponden al servidor, como el 500. Esta diferencia permite a los desarrolladores 
+            identificar más fácilmente el origen del problema y aplicar soluciones adecuadas.
+            </p>
+
+            <p>
+            En esta práctica con Django, se pudo comprobar la importancia de manejar correctamente los errores al consumir una API. 
+            Implementar mensajes claros y mostrar el código de respuesta permite mejorar la interacción con el usuario 
+            y facilita la depuración del sistema. Sin duda, el manejo de errores es una parte esencial en el desarrollo de aplicaciones web modernas.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
